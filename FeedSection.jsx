@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -24,6 +24,35 @@ function getSafeDownloadUrl(value) {
   }
 }
 
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Fall back when the Clipboard API is unavailable or rejects the write.
+  }
+
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.left = '-9999px';
+  document.body.appendChild(textarea);
+
+  try {
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    if (!document.execCommand('copy')) {
+      throw new Error('El navegador no pudo copiar la IP.');
+    }
+  } finally {
+    textarea.remove();
+  }
+}
+
 export default function FeedSection({
   currentUser,
   onOpenAuth,
@@ -42,9 +71,19 @@ export default function FeedSection({
   });
   const [commentInputs, setCommentInputs] = useState({});
   const [copiedId, setCopiedId] = useState(null);
+  const copyFeedbackTimeoutRef = useRef(null);
   const [copyError, setCopyError] = useState('');
   const [actionError, setActionError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(
+    () => () => {
+      if (copyFeedbackTimeoutRef.current) {
+        clearTimeout(copyFeedbackTimeoutRef.current);
+      }
+    },
+    [],
+  );
 
   const loadItems = useCallback(async () => {
     const [mapsResult, votesResult, reviewsResult, profilesResult] =
@@ -256,7 +295,7 @@ export default function FeedSection({
 
   const handleCopyIP = async (id, ip) => {
     try {
-      await navigator.clipboard.writeText(ip);
+      await copyTextToClipboard(ip);
     } catch {
       setCopyError(
         'No se pudo copiar la IP. Comprueba los permisos del navegador.',
@@ -266,21 +305,13 @@ export default function FeedSection({
 
     setCopyError('');
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-
-    if (!currentUser) return;
-
-    const { error } = await supabase.rpc('record_map_download', {
-      p_map_id: id,
-    });
-    if (error) {
-      setActionError(
-        `Se copió la IP, pero no se registró la descarga: ${error.message}`,
-      );
-      return;
+    if (copyFeedbackTimeoutRef.current) {
+      clearTimeout(copyFeedbackTimeoutRef.current);
     }
-    setActionError('');
-    await refreshItems();
+    copyFeedbackTimeoutRef.current = setTimeout(() => {
+      setCopiedId((activeId) => (activeId === id ? null : activeId));
+      copyFeedbackTimeoutRef.current = null;
+    }, 2000);
   };
 
   const handleDownload = async (id, url) => {
@@ -530,7 +561,7 @@ export default function FeedSection({
                       <Copy className="h-3.5 w-3.5" />
                     )}
                     {copiedId === item.id
-                      ? 'IP copiada'
+                      ? '¡IP Copiada!'
                       : 'Copiar IP'}
                   </button>
                 )}
