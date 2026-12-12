@@ -1,0 +1,51 @@
+export const INITIAL_FEED_ITEMS = [
+  {
+    id: 1,
+    title: 'NexusMC Network',
+    game: 'Minecraft',
+    creator: 'YisusCrack',
+    serverIp: 'play.nexusmc.net',
+    description:
+      'Servidor en crecimiento con comunidad activa en Discord y rendimiento estable.',
+    createdAt: Date.now() - 3 * 60 * 60 * 1000,
+    downloads: 120,
+    approvals: 34,
+    disapprovals: 0,
+    weightedApprovals: 8,
+    sentimentPos: 0.625,
+    sentimentNeg: 0,
+    retentionFactor: 0.92,
+    comments: [
+      {
+        id: 'nexus-review',
+        author: 'Valmont',
+        rank: 'Fundador • Crítico Verificado',
+        text: 'Servidor en crecimiento con comunidad activa en Discord y rendimiento estable. Recomendado oficial de lanzamiento.',
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: 'de_cargo_hijack',
+    game: 'Counter-Strike 2',
+    creator: 'VortexMapper',
+    serverIp: '190.120.45.88:27015',
+    description: 'Combate rápido y cobertura limpia; cero caídas de FPS en humo.',
+    createdAt: Date.now() - 2 * 60 * 60 * 1000,
+    downloads: 20,
+    approvals: 3,
+    disapprovals: 0,
+    weightedApprovals: 6,
+    sentimentPos: 0.625,
+    sentimentNeg: 0.75,
+    retentionFactor: 0.8,
+    comments: [
+      {
+        id: 'cargo-review',
+        author: 'Kaelen_CS',
+        rank: 'Crítico Verificado',
+        text: 'Combate rápido y cobertura limpia; cero caídas de FPS en humo.',
+      },
+    ],
+  },
+];
