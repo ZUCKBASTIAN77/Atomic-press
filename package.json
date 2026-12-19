@@ -1,5 +1,5 @@
 {
-  "name": "atomic-press",
+  "name": "kritikgg",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -28,4 +28,5 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
   }
+
 }
