@@ -117,7 +117,7 @@ export default function CriticsSection({
             rank: 'Crítico Verificado',
             weight: '2.5x',
             description:
-              'Élite editorial de Atomic Press. Su voto acelera el Sello Atomic.',
+              'Élite editorial de KritikGG. Su voto acelera el Sello KritikGG.',
           },
         ].map((tier) => (
           <div
