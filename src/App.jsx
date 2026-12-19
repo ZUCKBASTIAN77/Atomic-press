@@ -228,7 +228,7 @@ export default function App() {
 
     void refresh();
     const channel = supabase
-      .channel('atomic-press-community')
+      .channel('kritikgg-community')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'news' },
@@ -340,7 +340,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <div className="h-3 w-3 bg-[#E50914]" />
             <span className="text-xl font-black tracking-tighter uppercase">
-              ATOMIC <span className="text-[#E50914]">PRESS</span>
+              KritikGG
             </span>
           </div>
 
