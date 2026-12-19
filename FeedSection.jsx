@@ -30,7 +30,7 @@ async function copyTextToClipboard(text) {
       await navigator.clipboard.writeText(text);
       return;
     }
-  } catch {
+  } catch {  
     // Fall back when the Clipboard API is unavailable or rejects the write.
   }
 
@@ -205,7 +205,7 @@ export default function FeedSection({
 
     void refresh();
     const channel = supabase
-      .channel('atomic-press-feed')
+      .channel('kritikgg-feed')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'maps' },
@@ -426,7 +426,7 @@ export default function FeedSection({
           {[
             { id: 'tendencias', label: 'Tendencias' },
             { id: 'joya oculta', label: 'Joyas Ocultas' },
-            { id: 'sello atomic', label: 'Sello Atomic' },
+            { id: 'sello atomic', label: 'Sello KritikGG' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -546,14 +546,15 @@ export default function FeedSection({
                     <span>{item.serverIp}</span>
                   </div>
                 )}
-              </div>
+              </div> 
 
               <div className="flex flex-wrap gap-2">
                 {item.serverIp && (
                   <button
                     type="button"
                     onClick={() => handleCopyIP(item.id, item.serverIp)}
-                    className="flex cursor-pointer items-center gap-2 bg-white px-4 py-1.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-[#E50914] hover:text-white"
+                    translate="no"
+                    className="notranslate flex cursor-pointer items-center gap-2 bg-white px-4 py-1.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-[#E50914] hover:text-white"
                   >
                     {copiedId === item.id ? (
                       <Check className="h-3.5 w-3.5" />
