@@ -87,7 +87,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }) {
         <div className="mb-4 flex items-center justify-between border-b border-zinc-800 pb-3">
           <h2 id="auth-title" className="text-lg font-black uppercase">
             {mode === 'login'
-              ? 'Acceder a Atomic Press'
+              ? 'Acceder a KritikGG'
               : 'Crear Cuenta Nueva'}
           </h2>
           <button
